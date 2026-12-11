@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>プロ検レベル2 ミッション 体験版</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Pythonのプログラミング能力検定レベル2に向けた、小学生向けの自習アプリ。単元ごとに説明を読み、例のコードを1行ずつ動かして変数の変化を見てから、4択・並べかえのクイズで理解度を確かめる。ロボットがミッションのコースを進む、明るいゲーム風の見た目で、ふりがなの表示切り替えと最後の模擬テストつき。体験版では ふくしゅうの4単元だけが使え、ほかの単元と模擬テストはカギ付き。">
+<meta name="claude:search" content="Pythonのプログラミング能力検定レベル2に向けた、小学生向けの自習アプリ。単元ごとに説明を読み、例のコードを1行ずつ動かして変数の変化を見てから、4択・並べかえのクイズで理解度を確かめる。ロボットがミッションのコースを進む、明るいゲーム風の見た目で、ふりがなの表示切り替えと最後の模擬テストつき。体験版では 最初の2単元だけが使え、ほかの単元と模擬テストはカギ付き。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -269,6 +269,8 @@ let save = {};
 try { save = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { save = {}; }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
 save.u = save.u || {};
+// ふりがなは 最初は OFF。ボタンで ON にした人は その まま
+if (save.nofuri == null) save.nofuri = true;
 if (save.nofuri) document.body.classList.add('nofuri');
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
